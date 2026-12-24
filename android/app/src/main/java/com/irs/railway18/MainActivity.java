@@ -30,7 +30,7 @@ public class MainActivity extends Activity {
                 return loader.shouldInterceptRequest(r.getUrl());
             }
         });
-        web.loadUrl("https://appassets.androidplatform.net/assets/www/game/railway29.html");
+        web.loadUrl("https://appassets.androidplatform.net/assets/www/game/railway37.html");
     }
     @Override public void onWindowFocusChanged(boolean f) {
         super.onWindowFocusChanged(f);
