@@ -1,0 +1,13 @@
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*.bak
+*.swp
+.gradle/
+.idea/
+build/
+*/build/
+node_modules/
+.godot/
+.import/
