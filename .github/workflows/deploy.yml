@@ -1,0 +1,27 @@
+name: Website live
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -q BRS_website.zip -d _site
+          curl -fL -o game.apk https://github.com/Akshatam030-lgtm/BHARTIYE-RAILWAYS-SIMULATOR-/releases/download/R47/BHARTIYE.RAILWAYS.SIMULATOR.apk
+          unzip -q game.apk 'assets/www/*' -d apk
+          mv apk/assets/www _site/play
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: pages
+        uses: actions/deploy-pages@v4
